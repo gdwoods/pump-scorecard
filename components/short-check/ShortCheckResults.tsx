@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import ShortCheckScoreBreakdown from "./ShortCheckScoreBreakdown";
 import DtBadgeGrid from "./DtBadgeGrid";
 import DilutionTrackerCompanyCard from "./DilutionTrackerCompanyCard";
+import PumpTrackerCard from "./PumpTrackerCard";
 import ScoringGuideModal from "./ScoringGuideModal";
 import { ShortCheckResult } from "@/lib/shortCheckScoring";
 import { ExtractedData } from "@/lib/shortCheckTypes";
@@ -457,6 +458,7 @@ export default function ShortCheckResults({
             )}
           </div>
           <OperatingNexusCallout nexus={pumpScorecardData?.operatingNexus} />
+          <PumpTrackerCard tracker={pumpScorecardData?.pumpTracker} />
         </Card>
       )}
 

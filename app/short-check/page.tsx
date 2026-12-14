@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import ShortCheckUpload from "@/components/short-check/ShortCheckUpload";
 import ShortCheckResults from "@/components/short-check/ShortCheckResults";
 import OperatingNexusCallout from "@/components/short-check/OperatingNexusCallout";
+import PumpTrackerCard from "@/components/short-check/PumpTrackerCard";
 import FastVerdictCard from "@/components/short-check/FastVerdictCard";
 import { generateRiskSynopsis } from "@/lib/shortCheckHelpers";
 import {
@@ -684,6 +685,7 @@ export default function ShortCheckPage() {
               </span>
             </div>
             <OperatingNexusCallout nexus={pumpScorecardData?.operatingNexus} />
+            <PumpTrackerCard tracker={pumpScorecardData?.pumpTracker} />
           </Card>
         )}
 
