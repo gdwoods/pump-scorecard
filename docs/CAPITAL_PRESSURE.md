@@ -73,7 +73,7 @@ Every automatic score reason includes an SEC excerpt and document link.
 - Expand: supply fields, sub-scores, full timeline, data gaps
 - Timeline filters: All / Issued / Capacity / Needs review
 - Copy top reason + SEC link
-- Upcoming reverse split detection (EDGAR + Polygon) when applicable
+- Upcoming reverse split detection when applicable. Order is EDGAR text, then Polygon reference splits, then DilutionTracker `/v2/splits` (reverse splits only). A later source does not replace an earlier one. See [`CONTEXT_OVERLAYS.md`](CONTEXT_OVERLAYS.md).
 - **Recent filings not auto-scored** — surfaced when parser found no phrase match
 - Short Check: soft “SEC evidence also shows…” in verdict stack **Fundamental context**; amber footnote if DilutionTracker offering tags disagree with SEC Capital Pressure (**does not change Short Check scoring**)
 

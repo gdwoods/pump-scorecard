@@ -49,7 +49,9 @@ Once you set this and redeploy:
 
 Add these in Vercel → Project → Settings → Environment Variables (all envs):
 
-- `ASKEDGAR_API_KEY` — Ask Edgar dilution / top gainers enrichment / dilution monitor (server-only). **Name must match exactly.** Also accepted: `ASK_EDGAR_API_KEY`, `ASKEDGAR_KEY`, `ASK_EDGAR_KEY`. Enable **Production** (and Preview if you want it there). **Redeploy** after saving—new env vars are not picked up by old deployments.
+- `ASKEDGAR_API_KEY` — AskEdgar ticker-change history and the pump-tracker card (server-only). **Name must match exactly.** Also accepted: `ASK_EDGAR_API_KEY`, `ASKEDGAR_KEY`, `ASK_EDGAR_KEY`. Enable **Production** (and Preview if you want it there). **Redeploy** after saving—new env vars are not picked up by old deployments.
+- `DILUTIONTRACKER_API_KEY` — DilutionTracker cash runway, reverse splits, company profile, and articles (server-only). Header `x-api-key`. Same Production and Preview requirement, and the same redeploy rule.
+- `SUPABASE_URL` and `SUPABASE_ANON_KEY` — read the shared ticker-change history. `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`) writes AskEdgar results back. See [`docs/CONTEXT_OVERLAYS.md`](docs/CONTEXT_OVERLAYS.md).
 - `GOOGLE_CLOUD_VISION_API_KEY` — Google Cloud Vision OCR
 - `FINNHUB_API_KEY` — external news (score + Recent News card)
 - `NEXT_PUBLIC_BASE_URL` — your production domain (no path)
