@@ -19,6 +19,7 @@ import { unavailableCapitalPressure } from "@/lib/capitalPressure/unavailable";
 import { computeLegacyWeightedRiskScore } from "@/lib/scan/legacyWeightedRiskScore";
 import { fetchOperatingNexus } from "@/lib/nexus/fetchOperatingNexus";
 import { fetchPumpTracker } from "@/lib/askedgar/pumpTracker";
+import { fetchConversionPrices } from "@/lib/askedgar/conversionPrices";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
@@ -327,6 +328,7 @@ export async function GET(
       r.status === 'ok' ? r.data : []
     );
     const pumpTrackerTask = fetchPumpTracker(upperTicker);
+    const conversionPricesTask = fetchConversionPrices(upperTicker);
 
     const polygonMetaTask = (async () => {
 try {
@@ -801,6 +803,7 @@ try {
         developments: await dtDevelopmentsTask,
       },
       pumpTracker: await pumpTrackerTask,
+      conversionPrices: await conversionPricesTask,
     };
     
     // Cache the response data before returning (cacheKey already defined at top of try block)

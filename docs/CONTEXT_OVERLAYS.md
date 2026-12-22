@@ -58,11 +58,21 @@ The card sits under the ticker line on quick analysis and under the operating-ne
 
 Hover the dotted labels for the same explanations. A missing row means the name is not on AskEdgar's curated list, not that the name is clean. The card does not change the fast verdict or the Short Check score. Code: `lib/askedgar/pumpTracker.ts`, `components/short-check/PumpTrackerCard.tsx`.
 
+## AskEdgar calculated conversion prices
+
+`GET https://eapi.askedgar.io/v1/dilution-data-advanced`
+
+One ticker per Short Check scan, on the quick-analysis path and the screenshot path. Not on the fast verdict. The request asks only for the calculated-price fields, with `limit=25`. A hit or a miss is cached for 3 days, because the price is built from recent trading prices. Credit, rate-limit, and the rolling 24-hour company-cap responses are not stored in that cache.
+
+Rows with `calculation_basis` of `current` are listed under **Available today**. Any other basis is listed under **Scenarios**. A basis of `only on default` does not mean the company is in default. `not calculated` rows are dropped. Share counts are shown per instrument and are not added together. If AskEdgar has another page, the card says so and does not load it.
+
+This endpoint is priced higher than the pump tracker and, on retail plans, counts toward a cap of 50 distinct companies per rolling 24 hours, shared with offerings-advanced. Looking up a company already inside that window does not count again. Code: `lib/askedgar/conversionPrices.ts`, `components/short-check/ConversionPricesCard.tsx`.
+
 ## Keys
 
 | Variable | Used for |
 |---|---|
-| `ASKEDGAR_API_KEY` | Ticker changes and the pump tracker. Also accepted: `ASK_EDGAR_API_KEY`, `ASKEDGAR_KEY`, `ASK_EDGAR_KEY`. Header `API-KEY`. |
+| `ASKEDGAR_API_KEY` | Ticker changes, the pump tracker, and calculated conversion prices. Also accepted: `ASK_EDGAR_API_KEY`, `ASKEDGAR_KEY`, `ASK_EDGAR_KEY`. Header `API-KEY`. |
 | `DILUTIONTRACKER_API_KEY` | Cash runway, reverse splits, company profile, articles. Header `x-api-key`. |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Read ticker-change history |
 | `SUPABASE_SECRET_KEY` or `SUPABASE_SERVICE_ROLE_KEY` | Write ticker-change history back |
