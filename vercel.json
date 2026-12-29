@@ -16,6 +16,10 @@
     {
       "path": "/api/cron/nexus-warm",
       "schedule": "30 7 * * *"
+    },
+    {
+      "path": "/api/cron/historical-sync",
+      "schedule": "0 5 * * *"
     }
   ]
 }

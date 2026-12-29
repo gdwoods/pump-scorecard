@@ -22,7 +22,7 @@ Evidence-based risk analysis for microcap and OTC equities. Surfaces structural,
 3. **Short Rating** card — % score, category, alert labels only
 4. Score breakdown, alert card, droppiness, fundamentals, etc.
 
-Quick Ticker (no screenshot) shows Fast Verdict + scan cards but **no** Short Rating % or fundamental context block.
+Quick Ticker (no screenshot) shows Fast Verdict + scan cards but **no** Short Rating % or fundamental context block. Both paths show the AskEdgar pump-tracker card. The DilutionTracker company card is on the screenshot path only. See [`docs/CONTEXT_OVERLAYS.md`](docs/CONTEXT_OVERLAYS.md).
 
 ## Capital Pressure
 
@@ -73,9 +73,14 @@ Open [http://localhost:3000](http://localhost:3000).
 | `AI_THESIS_RATE_LIMIT_PER_HOUR` | Per-IP thesis cap (default 10; lower for groups) |
 | `AI_THESIS_DAILY_GROQ_BUDGET` | Shared daily Groq API call cap (default 50) |
 | `DROPPINESS_WATCHLIST` | Tickers for nightly droppiness cron seeding |
-| `CRON_SECRET` | Auth for `/api/cron/droppiness` |
+| `CRON_SECRET` | Auth for `/api/cron/droppiness` and `/api/cron/historical-sync` |
 | `SEC_USER_AGENT` | EDGAR identification (email in user-agent string) |
 | `KV_*` / Upstash | Droppiness cache, AI thesis cache, share links |
+| `ASKEDGAR_API_KEY` | Ticker-change history and the pump-tracker card. Also `ASK_EDGAR_API_KEY`, `ASKEDGAR_KEY`, `ASK_EDGAR_KEY` |
+| `DILUTIONTRACKER_API_KEY` | Cash-runway fallback, reverse-split fallback, company profile, articles |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Read stored ticker-change history |
+| `SUPABASE_SECRET_KEY` | Write AskEdgar ticker changes back, and read and write historical snapshots. `SUPABASE_SERVICE_ROLE_KEY` is also accepted |
+| `HISTORICAL_SHEET_ID` | Google Sheet ID holding the `Short Selling Log` tab used by the Historical card |
 
 See also [`VERCEL_ENV_SETUP.md`](VERCEL_ENV_SETUP.md).
 
@@ -88,7 +93,17 @@ npm run start        # serve production build
 npm run lint         # ESLint
 npm run verify       # All tsx verification scripts (use npx tsx if needed)
 npm test             # Jest (includes capital pressure fixtures)
+npm run sync:historical            # Copy Short Selling Log snapshots into Supabase
+npm run sync:historical -- --dry-run
 ```
+
+## Historical card
+
+Short Check shows a Historical card when the ticker has rows in the Supabase
+`historical_snapshots` table (`supabase/migrations/20261229120000_historical_snapshots.sql`).
+Each row is one ticker on one date with the DilutionTracker and Droppiness values from
+columns AA-AR of the `Short Selling Log` tab. `/api/cron/historical-sync` refreshes the
+table daily. The sheet must stay viewable by link, and the card does not affect the verdict.
 
 ## Project layout
 
@@ -110,11 +125,14 @@ lib/
   shortCheckScoring.ts       # Short Check % rating
   fast/                      # Fast Verdict pipeline
   capitalPressure/           # SEC evidence module
+  dilutiontracker/           # DilutionTracker client (runway, splits, profile)
+  askedgar/                  # Pump-tracker lookup
   scan/legacyWeightedRiskScore.ts  # deprecated pump heuristic
   config/features.ts
   config/thresholds.ts       # Framework 3.0 numbers
 docs/
   CAPITAL_PRESSURE.md
+  CONTEXT_OVERLAYS.md
   AI_THESIS.md
   framework/                 # Framework 3.0, Task A/B handoff, fast verdict specs
 scripts/
@@ -136,6 +154,7 @@ scripts/
 | Doc | Purpose |
 |-----|---------|
 | [`docs/CAPITAL_PRESSURE.md`](docs/CAPITAL_PRESSURE.md) | Capital Pressure module |
+| [`docs/CONTEXT_OVERLAYS.md`](docs/CONTEXT_OVERLAYS.md) | Ticker changes, DilutionTracker runway and splits, pump tracker |
 | [`docs/AI_THESIS.md`](docs/AI_THESIS.md) | AI Thesis — prompt, API, cache, tuning |
 | [`docs/framework/Short-Selling-Framework-3.0.md`](docs/framework/Short-Selling-Framework-3.0.md) | Governing trading framework |
 | [`docs/framework/START-HERE.md`](docs/framework/START-HERE.md) | Stack orientation |

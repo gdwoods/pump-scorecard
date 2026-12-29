@@ -60,6 +60,10 @@ After uploading a screenshot, entering the ticker provides:
 - Charts, fundamentals, and market data
 - Social sentiment (StockTwits; below Capital Pressure on the page)
 - Borrow desk data (short availability)
+- **AskEdgar pump tracker** — promotion, underwriter, and 70% down-day grades on both the screenshot path and quick ticker analysis. Does not change the score or the fast verdict. Hover the dotted labels for the grade definitions.
+- **DilutionTracker company card** — profile and up to three articles, screenshot path only
+
+Current sources, caches, quotas, and keys: [`docs/CONTEXT_OVERLAYS.md`](docs/CONTEXT_OVERLAYS.md).
 
 Legacy `weightedRiskScore` on `/api/scan/[ticker]` is **deprecated** (vol/price/filing/country flags only). It is not shown in the UI.
 
@@ -840,6 +844,9 @@ Server-rendered PDF includes:
 - `FINNHUB_API_KEY` - News headlines (fallback)
 - `NEXT_PUBLIC_BASE_URL` - Share link generation
 - `KV_REST_API_URL` / `KV_REST_API_TOKEN` - Share link storage (Vercel KV)
+- `ASKEDGAR_API_KEY` - Ticker-change history and the pump-tracker card
+- `DILUTIONTRACKER_API_KEY` - Cash-runway fallback, reverse splits, company profile, articles
+- `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SECRET_KEY` - Ticker-change history store
 
 ### Error Handling
 

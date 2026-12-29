@@ -155,6 +155,8 @@ threeDayRunPct = (c[-1] - c[-4]) / c[-4]
 volVs20d       = day.v / avg(v[-20..-1])
 pctOff20dHigh  = (c[-1] - max(h[-20..-1])) / max(h[-20..-1])
 runwayMonths   = cash / quarterlyBurn * 3
+                 // Polygon, then Finnhub. If both are missing, DilutionTracker
+                 // monthsCashRunway fills the gap (100 means 100 months or more).
 floatRotation  = day.v / float
 ```
 
@@ -278,7 +280,15 @@ if you put a droppiness computation or an LLM call on this path — don't.
 
 ---
 
-## 11. Build order
+## 11. Shipped after this spec
+
+The walk-away table above is the original design. Production numbering and a few rules have moved; `lib/fast/walkAway.ts` is the source of truth. What follows is the overlay behavior added after the spec:
+
+- **Runway source.** W9 still walks away at 18 months or on positive free cash flow. `runwayMonths` comes from Polygon, then Finnhub. DilutionTracker cash runway is used only when both are missing. DilutionTracker reports 100 for a company that is not burning cash, so that value walks away. The DilutionTracker figure is also shown on the card when present, even if it did not supply the walk-away number.
+- **Ticker changes, Nasdaq deficiency, and Reg SHO** are flags on the verdict. They do not change `verdict` or `reason`.
+- **Pump tracker** is not on this endpoint. It is attached to `GET /api/scan/[ticker]` and rendered on Short Check. See [`docs/CONTEXT_OVERLAYS.md`](../CONTEXT_OVERLAYS.md).
+
+## 12. Build order
 
 1. Config file + response types. Nothing else references a literal number again.
 2. Tier 2 fetchers with timeouts and `Promise.allSettled`. Test each in isolation.
