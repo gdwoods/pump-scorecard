@@ -20,9 +20,9 @@ Evidence-based risk analysis for microcap and OTC equities. Surfaces structural,
 1. **Verdict stack** (one card) — Fast Verdict · Framework 3.0, live metrics, fast flags; **Fundamental context** (DT synopsis + SEC CP note); **Short Check walk-aways**
 2. **Capital Pressure** + **AI Thesis**
 3. **Short Rating** card — % score, category, alert labels only
-4. Score breakdown, alert card, droppiness, fundamentals, etc.
+4. Score breakdown, alert card, droppiness, Historical card when the ticker has recorded snapshots, fundamentals, etc.
 
-Quick Ticker (no screenshot) shows Fast Verdict + scan cards but **no** Short Rating % or fundamental context block.
+Quick Ticker (no screenshot) shows Fast Verdict + scan cards but **no** Short Rating % or fundamental context block. Both paths show the Historical card after Droppiness when that ticker has stored snapshots.
 
 ## Capital Pressure
 
@@ -73,9 +73,12 @@ Open [http://localhost:3000](http://localhost:3000).
 | `AI_THESIS_RATE_LIMIT_PER_HOUR` | Per-IP thesis cap (default 10; lower for groups) |
 | `AI_THESIS_DAILY_GROQ_BUDGET` | Shared daily Groq API call cap (default 50) |
 | `DROPPINESS_WATCHLIST` | Tickers for nightly droppiness cron seeding |
-| `CRON_SECRET` | Auth for `/api/cron/droppiness` |
+| `CRON_SECRET` | Auth for `/api/cron/droppiness` and `/api/cron/historical-sync` |
 | `SEC_USER_AGENT` | EDGAR identification (email in user-agent string) |
 | `KV_*` / Upstash | Droppiness cache, AI thesis cache, share links |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Supabase project URL and anon key |
+| `SUPABASE_SECRET_KEY` | Service key for `historical_snapshots`. `SUPABASE_SERVICE_ROLE_KEY` is also accepted |
+| `HISTORICAL_SHEET_ID` | Google Sheet ID for the Short Selling Log. Keep this out of the public repo |
 
 See also [`VERCEL_ENV_SETUP.md`](VERCEL_ENV_SETUP.md).
 
@@ -88,6 +91,8 @@ npm run start        # serve production build
 npm run lint         # ESLint
 npm run verify       # All tsx verification scripts (use npx tsx if needed)
 npm test             # Jest (includes capital pressure fixtures)
+npm run sync:historical -- --dry-run   # Parse the Short Selling Log without writing
+npm run sync:historical                # Upsert historical snapshots
 ```
 
 ## Project layout
@@ -110,6 +115,7 @@ lib/
   shortCheckScoring.ts       # Short Check % rating
   fast/                      # Fast Verdict pipeline
   capitalPressure/           # SEC evidence module
+  historical/                # Short Selling Log snapshots
   scan/legacyWeightedRiskScore.ts  # deprecated pump heuristic
   config/features.ts
   config/thresholds.ts       # Framework 3.0 numbers

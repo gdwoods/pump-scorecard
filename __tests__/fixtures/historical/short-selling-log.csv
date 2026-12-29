@@ -1,0 +1,14 @@
+SHORT SELLING LOG
+Side,Entry date,Ticker,Company Name,Qty,Short Price,Mkt Cap (M),EV (M),Float (M),Outstanding Shares (M),Est Cash/share,Institutional Ownership%,Short Interest%,Sector,Industry,Country,Exchange,Overall Dilution Risk,Offering Ability,Overhead Supply,Historical Dilution,Cash Need,Cash Position (Months),Droppiness
+S,2026-03-01,BDRX,Example Bio,100,1.25,45.2,40.1,12.5,30.0,0.42,8.5%,12.1%,Healthcare,Biotechnology,United States,NASDAQ,High,h,Medium,Low,High,4.5,72
+S,2026-03-01,BDRX,Example Bio,50,1.20,99.9,40.1,12.5,30.0,0.42,8.5%,12.1%,Healthcare,Biotechnology,United States,NASDAQ,High,High,Medium,Low,High,4.5,72
+L,2026-02-15,BDRX,Example Bio,10,1.10,44.0,39.0,12.0,29.5,0.40,8.0%,11.0%,Healthcare,Biotechnology,United States,NASDAQ,Medium,Medium,Low,Low,Medium,5.0,68
+S,2026-02-01,BDRX,Example Bio,20,1.05,43.0,38.0,11.8,29.0,0.38,7.5%,10.5%,Healthcare,Biotechnology,United States,NASDAQ,Medium,Medium,Low,Low,Medium,5.5,
+S,2026-01-20,BDRX,Example Bio,15,1.00,42.0,37.0,11.5,28.5,0.36,7.0%,10.0%,Healthcare,Biotechnology,United States,NASDAQ,Low,Low,Low,Low,Low,6.0,61
+S,2026-01-10,BDRX,Example Bio,12,0.95,41.0,36.0,11.2,28.0,0.34,6.5%,9.5%,Healthcare,Biotechnology,United States,NASDAQ,Low,Low,Low,Low,Low,6.5,58
+S,2025-12-01,BDRX,Example Bio,8,0.90,40.0,35.0,11.0,27.5,0.32,6.0%,9.0%,Healthcare,Biotechnology,United States,NASDAQ,Low,Low,Low,Low,Low,7.0,55
+S,2026-03-02,SING,Single Day Co,5,2.00,10.0,9.0,3.0,8.0,0.20,4.0%,6.0%,Technology,Software,Canada,NYSE,Medium,Low,Low,Medium,Low,12.0,40
+S,2026-03-03,MALF,Malformed Co,5,2.00,370..5,9.0,3.0,8.0,0.20,4.0%,6.0%,Technology,Software,Canada,NYSE,Medium,Low,Low,Medium,Low,12.0,40
+S,2026-03-04,BLNK,Blank Day Co,5,2.00,,,,,,,,,,,,,,,,,
+S,2026-03-05,BDRX,Example Bio,8,0.88,,35.0,11.0,27.5,0.32,6.0%,9.0%,,Biotechnology,United States,NASDAQ,Low,Low,Low,Low,Low,7.0,54
+S,2026-03-05,BDRX,Example Bio,8,0.88,39.5,35.0,11.0,27.5,0.32,6.0%,9.0%,Healthcare,Biotechnology,United States,NASDAQ,Low,Low,Low,Low,Low,7.0,54
