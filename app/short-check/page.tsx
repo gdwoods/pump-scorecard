@@ -650,7 +650,6 @@ export default function ShortCheckPage() {
               <>
                 {fastVerdictCard}
                 <PairGrid first={droppinessBlock} second={scatterBlock} breakpoint="xl" />
-                {ticker && <HistoricalCard ticker={ticker} />}
               </>
             }
             afterFastVerdict={dilutionBriefBlock}
@@ -698,7 +697,6 @@ export default function ShortCheckPage() {
         {hasAnalyzedTicker && !result && (
           <PairGrid first={droppinessBlock} second={scatterBlock} breakpoint="xl" />
         )}
-        {hasAnalyzedTicker && !result && ticker && <HistoricalCard ticker={ticker} />}
         {hasAnalyzedTicker && !result && dilutionBriefBlock}
 
         {/* Unified scan enrichment — same layout for DT screenshot and Quick Ticker paths */}
@@ -726,6 +724,8 @@ export default function ShortCheckPage() {
               error={shortVolumeQuery.error}
             />
 
+            <HistoricalCard ticker={ticker} />
+
             {pumpScorecardData.sentiment && (
               <SentimentCard ticker={ticker.toUpperCase()} sentiment={pumpScorecardData.sentiment} />
             )}
@@ -749,6 +749,10 @@ export default function ShortCheckPage() {
               />
             )}
           </>
+        )}
+
+        {!showMarketData && !loadingPumpData && ticker && (result || hasAnalyzedTicker) && (
+          <HistoricalCard ticker={ticker} />
         )}
 
         {/* History Card - Show when we have ticker (works independently of Pump Scorecard data) */}

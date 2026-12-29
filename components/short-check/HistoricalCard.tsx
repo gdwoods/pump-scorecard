@@ -75,9 +75,11 @@ function HistoricalTable({ ticker, snapshots }: { ticker: string; snapshots: His
     (column) => snapshots.find((s) => s[column.field])?.[column.field]
   ).filter(Boolean);
 
-  // Profile fields only get their own column when they changed over time.
+  // Country and exchange only get their own column when they changed over time.
   const changedProfile = PROFILE_COLUMNS.filter(
-    (column) => new Set(snapshots.map((s) => s[column.field]).filter(Boolean)).size > 1
+    (column) =>
+      (column.field === "country" || column.field === "exchange") &&
+      new Set(snapshots.map((s) => s[column.field]).filter(Boolean)).size > 1
   );
   const columns = [...METRIC_COLUMNS, ...changedProfile];
   const sticky = "sticky left-0 bg-white dark:bg-gray-800";
@@ -86,9 +88,9 @@ function HistoricalTable({ ticker, snapshots }: { ticker: string; snapshots: His
     <Card className="p-4 bg-white dark:bg-gray-800 shadow-sm rounded-xl min-w-0">
       <CardContent className="space-y-3 min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Historical</h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{ticker} Historical</h2>
           <span className="text-xs text-gray-500 dark:text-gray-400">
-            {ticker} · {snapshots.length} recorded {snapshots.length === 1 ? "date" : "dates"}
+            {snapshots.length} recorded {snapshots.length === 1 ? "date" : "dates"}
           </span>
         </div>
         <p className="text-sm text-gray-600 dark:text-gray-400">
