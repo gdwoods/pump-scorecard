@@ -7,6 +7,7 @@ import ShortCheckResults from "@/components/short-check/ShortCheckResults";
 import OperatingNexusCallout from "@/components/short-check/OperatingNexusCallout";
 import PumpTrackerCard from "@/components/short-check/PumpTrackerCard";
 import FastVerdictCard from "@/components/short-check/FastVerdictCard";
+import HistoricalCard from "@/components/short-check/HistoricalCard";
 import { generateRiskSynopsis } from "@/lib/shortCheckHelpers";
 import {
   capitalPressureShortCheckNote,
@@ -648,6 +649,7 @@ export default function ShortCheckPage() {
               <>
                 {fastVerdictCard}
                 <PairGrid first={droppinessBlock} second={scatterBlock} breakpoint="xl" />
+                {ticker ? <HistoricalCard ticker={ticker} /> : null}
               </>
             }
             afterFastVerdict={dilutionBriefBlock}
@@ -694,6 +696,7 @@ export default function ShortCheckPage() {
         {hasAnalyzedTicker && !result && (
           <PairGrid first={droppinessBlock} second={scatterBlock} breakpoint="xl" />
         )}
+        {hasAnalyzedTicker && !result && ticker && <HistoricalCard ticker={ticker} />}
         {hasAnalyzedTicker && !result && dilutionBriefBlock}
 
         {/* Unified scan enrichment — same layout for DT screenshot and Quick Ticker paths */}

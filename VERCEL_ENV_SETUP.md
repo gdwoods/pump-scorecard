@@ -65,7 +65,9 @@ Additional server-side variables:
 
 - `GROQ_API_KEY` — AI thesis synthesis (`/api/ai-thesis`)
 - `DROPPINESS_WATCHLIST` — comma-separated tickers seeded by `/api/cron/droppiness` (optional)
-- `CRON_SECRET` — auth header for cron routes (droppiness, nexus-warm, wire-news)
+- `CRON_SECRET` — auth header for cron routes (droppiness, nexus-warm, wire-news, historical-sync)
+- `HISTORICAL_SHEET_ID` — Google Sheet ID for the Short Selling Log tab used by `/api/cron/historical-sync` and `npm run sync:historical`. Keep the ID out of the public repo.
+- `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`) — read and write the `historical_snapshots` table. The Historical card is public on Short Check; the table itself is service-role only.
 - `NEXUS_API_KEY` — shared secret for partner `GET /api/nexus/[ticker]` (`x-api-key` header)
 - `NEXUS_PARTNER_TICKERS` — optional comma-separated tickers for daily nexus warm cron (e.g. Rob’s gainer watchlist)
 - `NEXUS_RATE_LIMIT_PER_DAY` — optional per-key daily cap (default `2000`)

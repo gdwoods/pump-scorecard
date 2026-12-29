@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "jest",
+    "sync:historical": "tsx scripts/sync-historical.ts",
     "test:capital-pressure": "jest __tests__/capitalPressure.test.ts",
     "verify": "tsx scripts/verify-task-a.ts && tsx scripts/verify-task-b.ts && tsx scripts/verify-enrich-short-check.ts && tsx scripts/verify-current-price-fallback.ts && tsx scripts/verify-fast-scan-enrichment.ts && tsx scripts/verify-claims.ts && tsx scripts/verify-ai-thesis.ts && tsx scripts/verify-forensic-brief.ts && tsx scripts/verify-legacy-risk-score.ts && tsx scripts/verify-nasdaq-deficient.ts && tsx scripts/verify-regsho.ts && tsx scripts/verify-operating-nexus.ts"
   },
@@ -56,6 +57,7 @@
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.14",
     "ts-node": "^10.9.2",
+    "tsx": "^4.23.18",
     "tw-animate-css": "^1.3.8",
     "typescript": "^5"
   }
